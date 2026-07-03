@@ -1,12 +1,12 @@
 # Saikiros Vision Capture
 
-I add still-image webcam and screen-share capture to Psycheros chat. I do not
-stream video. I keep browser capture tracks alive only when enabled, capture
-JPEG stills when needed, and send those stills as transient image parts on the
-current chat turn.
+Saikiros Vision Capture adds still-image webcam and screen-share capture to
+Psycheros chat. It does not stream video. Browser capture tracks stay active
+only while enabled, and the plugin captures JPEG stills when they are needed for
+the current chat turn.
 
 This plugin is meant for companion conversations where visual context matters:
-showing my room, a project on screen, a broken UI, a drawing, or the current
+showing a room, a project on screen, a broken UI, a drawing, or the current
 state of a shared activity without running a continuous video stream.
 
 ## Compatibility Note
@@ -25,7 +25,7 @@ not be able to use them meaningfully.
 This also means normal Psycheros image attachments remain available for
 intentional uploads and continue to use Psycheros' native attachment behavior.
 
-## What I Add
+## What It Adds
 
 - Compact webcam and screen-capture status badges above the chat input.
 - A settings modal for capture sources and automation preferences.
@@ -40,20 +40,20 @@ intentional uploads and continue to use Psycheros' native attachment behavior.
 
 ## How Capture Works
 
-I keep active browser media tracks only so I can grab still frames. I do not
-record, stream, or persist video.
+The plugin keeps active browser media tracks only long enough to grab still
+frames. It does not record, stream, or persist video.
 
 Before a manual message sends:
 
-1. I check whether `Send with messages` is enabled.
-2. I capture one still frame from each active source.
-3. I convert each still to a JPEG data URL.
-4. I add those images to the current `/api/chat` request as transient
+1. The plugin checks whether `Send with messages` is enabled.
+2. It captures one still frame from each active source.
+3. It converts each still to a JPEG data URL.
+4. It adds those images to the current `/api/chat` request as transient
    `visionImages`.
 5. Psycheros sends the text and images to the configured chat model.
 6. Psycheros persists only the text message in chat history.
 
-For auto snapshots, I set the chat input to:
+For auto snapshots, the plugin sends a short generated chat message:
 
 ```text
 Auto snapshot from my active vision capture source.
@@ -65,7 +65,8 @@ or, when both sources are active:
 Auto snapshot from my active webcam and screen-share still captures.
 ```
 
-Then I send through the normal chat streaming path with transient image parts.
+The snapshot goes through the normal chat streaming path with transient image
+parts.
 
 ## Relationship to Psycheros Native Vision
 
@@ -82,7 +83,7 @@ when capture is active, and red if opening that source failed. Hovering or
 focusing an active badge shows a temporary preview tooltip.
 
 - `Snapshot`: sends one snapshot immediately.
-- The gear button opens my capture settings.
+- The gear button opens capture settings.
 - `My webcam`: starts or stops webcam still capture.
 - `My screen capture`: starts or stops screen/window/tab still capture.
 - `Send with messages`: sends captured stills directly with manual prompts.
@@ -91,21 +92,22 @@ focusing an active badge shows a temporary preview tooltip.
 - `JPEG quality`: compression quality for generated still images.
 
 Capture settings are stored in browser local storage. Browser permission prompts
-still require an explicit click; I do not silently restart camera or screen
-capture after reload.
+still require an explicit click; the plugin does not silently restart camera or
+screen capture after reload.
 
 ## Cleanup
 
-I stop webcam and screen tracks when:
+The plugin stops webcam and screen tracks when:
 
 - the corresponding toggle is turned off
 - the selected screen-share track ends
-- the chat input unmounts, such as when I navigate away from a chat view
+- the chat input unmounts, such as when the browser navigates away from a chat
+  view
 
 ## Install Shape
 
-The manifest lives at `plugin.json`. My Psycheros entrypoint is
-`./psycheros.js`, and my browser assets live under `./web/`.
+The manifest lives at `plugin.json`. The Psycheros entrypoint is
+`./psycheros.js`, and the browser assets live under `./web/`.
 
 For zip install, package the repository root so `plugin.json` is at the root of
 the zip, or inside one top-level folder.
@@ -122,7 +124,7 @@ the zip, or inside one top-level folder.
 6. Type a message:
 
 ```text
-What can I learn from the image I just shared?
+What can you learn from the image I just shared?
 ```
 
 7. Send the message and confirm the model can describe the transient webcam
