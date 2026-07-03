@@ -1,0 +1,13 @@
+{
+  "name": "@saikiros/vision-capture",
+  "version": "0.1.0",
+  "exports": "./psycheros.js",
+  "tasks": {
+    "check": "deno check psycheros.js web/vision-capture.js tests/vision_capture_test.ts",
+    "test": "deno test -A tests/"
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.14",
+    "@std/path": "jsr:@std/path@^1.1.2"
+  }
+}

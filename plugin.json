@@ -1,0 +1,23 @@
+{
+  "id": "saikiros-vision-capture",
+  "name": "Saikiros Vision Capture",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "Adds transient webcam and screen-capture still images to chat turns for vision-capable models.",
+  "homepageUrl": "https://github.com/JMidoro/Saikiros-Vision-Capture",
+  "enabled": true,
+  "compatibility": {
+    "psycheros": ">=0.8.23 <0.9.0"
+  },
+  "update": {
+    "repoUrl": "https://github.com/JMidoro/Saikiros-Vision-Capture",
+    "tagPrefix": "v"
+  },
+  "entrypoints": {
+    "psycheros": "./psycheros.js"
+  },
+  "browser": {
+    "scripts": ["./web/vision-capture.js"],
+    "styles": ["./web/vision-capture.css"]
+  }
+}
